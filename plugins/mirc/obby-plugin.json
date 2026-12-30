@@ -1,0 +1,19 @@
+{
+  "id": "obby.mirc",
+  "name": "mIRC Scripts",
+  "description": "Add your own mIRC scripts to react to chat, add slash commands and add items to the member menu.",
+  "author": "obby",
+  "version": "1.0.0",
+  "sdk": 1,
+  "main": "dist/plugin.js",
+  "permissions": [
+    "read:events",
+    "read:channel",
+    "send:message",
+    "ui:menus",
+    "ui:commands",
+    "ui:page",
+    "ui:lines"
+  ],
+  "optional": ["send:moderation", "read:private"]
+}
