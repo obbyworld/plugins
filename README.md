@@ -14,18 +14,6 @@ To install a plugin from another repo, paste its GitHub address on the same page
 
 Click an installed plugin to open its page. There you can use it, take back a permission, see what it sent as you, turn it off or remove it.
 
-## Plugins in this repo
-
-### [Moderation](plugins/moderation)
-
-Right-click someone in a channel where you are an operator to warn, kick or ban them with a ready made reason. A ban can last ten minutes, an hour, a day or a week. The plugin lifts it when the time is up, or as soon as you are back online and an operator again. On the plugin's page you can look up which other nicks it has seen on the same host.
-
-### [mIRC Scripts](plugins/mirc)
-
-Open the plugin's page and paste a script written for [mIRC](https://www.mirc.com). Obby shows you what the script does before you add it. It supports `on` events, aliases as slash commands, nicklist menus, timers and variables. Files, sockets, dialogs and `/run` are not supported.
-
-![The page of the mIRC Scripts plugin, reviewing a script before it is added](screenshots/mirc-review.webp)
-
 ## Write your own
 
 A plugin is a GitHub repo with two files at its root. `obby-plugin.json` describes the plugin and lists the permissions it needs:
@@ -51,8 +39,11 @@ obbyDefinePlugin((obby) =>
     {
       name: "roll",
       description: "Roll a die",
-      run: ({ serverId, target }) =>
-        obby.irc.say(serverId, target, `rolled ${Math.ceil(Math.random() * 6)}`),
+      run: ({ serverId, target }) => {
+        if (!target) return;
+        const number = Math.ceil(Math.random() * 6);
+        return obby.irc.say(serverId, target, `rolled ${number}`);
+      },
     },
   ]),
 );
@@ -60,13 +51,23 @@ obbyDefinePlugin((obby) =>
 
 Push both files, paste the address of your repo on the **Plugins** page in Obby and click **Add**. When you push a change, raise `version` too, and Obby offers the update to everyone who installed the plugin.
 
-The [SDK types](sdk/index.d.ts) list every permission, event and call. A plugin runs in a sandbox and can only use those calls, so it cannot open a website, send data to a server of its own or read your passwords. Read the [threat model](https://github.com/obbyworld/obby/blob/main/ARCHITECTURE.md#plugins) to see how that works and which risks remain.
+For full examples, read [Moderation](plugins/moderation), which adds menus, settings and timed bans, and [mIRC Scripts](plugins/mirc), which runs a scripting language. The [SDK types](sdk/index.d.ts) list every permission, event and call.
+
+A plugin runs in a sandbox and can only use those calls, so it cannot open a website, send data to a server of its own or read your passwords. Read the [threat model](https://github.com/obbyworld/obby/blob/main/ARCHITECTURE.md#plugins) to see how that works and which risks remain.
 
 ## Add a plugin to the catalog
 
-Open a pull request that puts your plugin in `plugins/` and adds its folder to `obby-plugins.json`. Plugins here are written in TypeScript in `src/plugin.ts`. We read all of the code before we merge it.
+Start from the [template](template), a small plugin in TypeScript with its own README:
 
-Run these before you open the pull request:
+```sh
+cp -r template plugins/dice
+```
+
+1. Name the folder after your plugin, and change the `id`, `name`, `description` and `author` in its `obby-plugin.json`.
+2. Write the plugin in `src/plugin.ts`, and describe it in its `README.md`. Obby links to that folder from the plugin's page.
+3. Add the folder to `obby-plugins.json`.
+
+Then run these and open a pull request. We read all of the code before we merge it.
 
 ```sh
 npm install
