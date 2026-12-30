@@ -1,6 +1,13 @@
 {
   "files": {
-    "includes": ["plugins/*/src/**", "shared/**", "tests/**", "*.mjs", "*.json"]
+    "includes": [
+      "plugins/*/src/**",
+      "template/src/**",
+      "shared/**",
+      "tests/**",
+      "*.mjs",
+      "*.json"
+    ]
   },
   "formatter": { "indentStyle": "space" }
 }

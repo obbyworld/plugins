@@ -1,0 +1,10 @@
+{
+  "id": "example.dice",
+  "name": "Dice",
+  "description": "Roll dice in your channels and private messages.",
+  "author": "Example",
+  "version": "1.0.0",
+  "sdk": 1,
+  "main": "dist/plugin.js",
+  "permissions": ["ui:commands", "send:message"]
+}

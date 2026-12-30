@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["plugins/*/src", "shared", "tests"]
+  "include": ["plugins/*/src", "template/src", "shared", "tests"]
 }
