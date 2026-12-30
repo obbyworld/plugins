@@ -1,0 +1,46 @@
+{
+  "id": "obby.moderation",
+  "name": "Moderation",
+  "description": "Kick, warn and ban people with ready made reasons, run timed bans and see which other nicks used a host.",
+  "author": "obby",
+  "version": "1.0.0",
+  "sdk": 1,
+  "main": "dist/plugin.js",
+  "permissions": ["read:events", "send:moderation", "ui:menus", "ui:page"],
+  "settings": [
+    {
+      "key": "kickReasons",
+      "label": "Kick reasons",
+      "type": "list",
+      "default": [
+        "Please stay on topic",
+        "Stop flooding",
+        "No spam or advertising",
+        "Treat others with respect"
+      ]
+    },
+    {
+      "key": "warnReasons",
+      "label": "Warn reasons",
+      "type": "list",
+      "default": [
+        "Please stay on topic",
+        "Please slow down and do not flood",
+        "Please do not advertise here",
+        "Please treat others with respect"
+      ]
+    },
+    {
+      "key": "banLengths",
+      "label": "Timed ban lengths (10m, 1h, 1d, 1w)",
+      "type": "list",
+      "default": ["10m", "1h", "1d", "1w"]
+    },
+    {
+      "key": "banReason",
+      "label": "Ban reason",
+      "type": "text",
+      "default": "Banned for breaking the channel rules"
+    }
+  ]
+}
